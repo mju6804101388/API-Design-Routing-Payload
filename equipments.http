@@ -1,0 +1,52 @@
+@host = http://localhost:3000/v1
+
+### รายการอุปกรณ์ หน้าแรก (200)
+GET {{host}}/equipments?page=1&limit=3
+
+### กรอง type และ status พร้อมกัน (200)
+GET {{host}}/equipments?type=laptop&status=available
+
+### ค้นหาชื่ออุปกรณ์ (200)
+GET {{host}}/equipments/search?q=กล้อง
+
+### ดูอุปกรณ์รหัส 3 (200)
+GET {{host}}/equipments/3
+
+### สร้างอุปกรณ์ใหม่ (201)
+POST {{host}}/equipments
+Content-Type: application/json
+
+{
+  "name": "เครื่องวัดแสง",
+  "type": "sensor",
+  "status": "available",
+  "pricePerDay": 120,
+  "year": 2568
+}
+
+### แก้ไขอุปกรณ์รหัส 3 (200)
+PATCH {{host}}/equipments/3
+Content-Type: application/json
+
+{ "status": "borrowed", "pricePerDay": 280 }
+
+### ลบอุปกรณ์รหัส 11 (204)
+DELETE {{host}}/equipments/11
+
+### ไม่พบอุปกรณ์ (404)
+GET {{host}}/equipments/99
+
+### ข้อมูลผิด: type ไม่ถูกต้อง (400)
+GET {{host}}/equipments?type=tablet
+
+### ข้อมูลผิด: pricePerDay เกิน 5000 (400)
+POST {{host}}/equipments
+Content-Type: application/json
+
+{
+  "name": "เครื่องมือทดสอบ",
+  "type": "sensor",
+  "status": "available",
+  "pricePerDay": 9999,
+  "year": 2568
+}

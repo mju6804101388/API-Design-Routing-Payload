@@ -1,0 +1,40 @@
+@host = http://localhost:3000/v1
+
+### รายการเมนูแบบแบ่งหน้า (200)
+GET {{host}}/menus?page=1&limit=3
+
+### กรองร้านและราคาได้พร้อมกัน (200)
+GET {{host}}/menus?shop=ครัวป้าแดง&maxPrice=60
+
+### ค้นหาชื่ออาหารหรือร้าน (200)
+GET {{host}}/menus/search?q=เส้น
+
+### ดูเมนูรหัส 1 (200)
+GET {{host}}/menus/1
+
+### เพิ่มเมนู (201)
+POST {{host}}/menus
+Content-Type: application/json
+
+{"name":"ข้าวไข่เจียว","shop":"ครัวป้าแดง","category":"rice","price":40,"spicyLevel":0}
+
+### แก้ไขเมนู (200)
+PATCH {{host}}/menus/1
+Content-Type: application/json
+
+{"price":60}
+
+### ลบเมนูรหัส 11 (204)
+DELETE {{host}}/menus/11
+
+### ไม่พบเมนู (404)
+GET {{host}}/menus/99
+
+### ข้อมูลผิด: maxPrice ติดลบ (400)
+GET {{host}}/menus?maxPrice=-1
+
+### ข้อมูลผิด: spicyLevel เกินช่วง (400)
+POST {{host}}/menus
+Content-Type: application/json
+
+{"name":"เมนูทดสอบ","shop":"ร้านทดสอบ","category":"rice","price":50,"spicyLevel":6}
