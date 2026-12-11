@@ -3,6 +3,7 @@ import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { BookingsModule } from './bookings/bookings.module.js';
+import { BooksModule } from './books/books.module.js';
 import { EquipmentsModule } from './equipments/equipments.module.js';
 import { MenusModule } from './menus/menus.module.js';
 
@@ -18,6 +19,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     EquipmentsModule,
     MenusModule,
     BookingsModule,
+    BooksModule,
   ],
   controllers: [AppController],
   providers: [AppService],
