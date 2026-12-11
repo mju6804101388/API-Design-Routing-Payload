@@ -1,10 +1,22 @@
+### ใบงานตอนที่ 6: Books API Contract
+### ข้อมูลตั้งต้น 10 รายการ | ทุกเส้นทางใช้ prefix /v1
+### ครอบคลุม GET รายการ, GET ค้นหา, GET รายตัว, POST, PATCH และ DELETE
+### Pagination: page เริ่ม 1, limit เริ่ม 10 และสูงสุด 50
+### ข้อผิดพลาดใช้ response ที่มี statusCode และ message
+
 @host = http://localhost:3000/v1
 
-### อ่านรายการหนังสือ หน้าแรก 3 รายการ (คาดหวัง 200)
+### อ่านรายการหนังสือหน้าแรก (คาดหวัง 200 พร้อม data และ meta)
 GET {{host}}/books?page=1&limit=3
+
+### กรองหนังสือตามหมวดหมู่ (คาดหวัง 200)
+GET {{host}}/books?category=programming
 
 ### ค้นหาหนังสือจากคำสำคัญ (คาดหวัง 200)
 GET {{host}}/books/search?q=ฐานข้อมูล
+
+### อ่านหนังสือรายตัว รหัส 3 (คาดหวัง 200)
+GET {{host}}/books/3
 
 ### สร้างหนังสือใหม่ (คาดหวัง 201)
 POST {{host}}/books
